@@ -1,0 +1,42 @@
+{
+  "company": "Kestrel Ridge Energy",
+  "domain": "kestrelridge.example",
+  "thresholds": {"license_annual_usd": 1000, "hardware_usd": 2500},
+  "groups": {
+    "all-staff": {"sensitivity": "low", "description": "Everyone: intranet, email lists, HR portal"},
+    "grid-ops": {"sensitivity": "low", "description": "Grid Operations shared drives and rosters"},
+    "scada-operators": {"sensitivity": "critical", "description": "Control access to SCADA operator consoles"},
+    "engineering": {"sensitivity": "low", "description": "Engineering wiki, CAD file shares"},
+    "field-ops": {"sensitivity": "low", "description": "Field work orders and dispatch app"},
+    "finance": {"sensitivity": "low", "description": "Finance shared drives and reporting"},
+    "finance-approvers": {"sensitivity": "high", "description": "Can approve payments in the ERP"},
+    "customer-service": {"sensitivity": "low", "description": "Contact center queues and knowledge base"},
+    "billing": {"sensitivity": "low", "description": "Billing system, read and adjust accounts"},
+    "billing-refunds": {"sensitivity": "high", "description": "Can issue customer refunds"},
+    "domain-admins": {"sensitivity": "critical", "description": "Full administrative control of the directory"}
+  },
+  "licenses": {
+    "Microsoft 365 E3": 432,
+    "Microsoft 365 F3": 96,
+    "Power BI Pro": 168,
+    "PI Vision": 1450,
+    "FieldCare Mobile": 360,
+    "AutoCAD": 2030,
+    "Salesforce Service Cloud": 1800
+  },
+  "hardware": {
+    "Dell Latitude 7450": 1650,
+    "Lenovo ThinkPad X1 Carbon": 1900,
+    "MacBook Pro 14": 2399,
+    "Panasonic Toughbook 40": 3400
+  },
+  "baseline": {"groups": ["all-staff"]},
+  "roles": {
+    "Control Room Operator": {"groups": ["grid-ops", "scada-operators"], "licenses": ["Microsoft 365 E3", "PI Vision"], "hardware": "Dell Latitude 7450"},
+    "Financial Analyst": {"groups": ["finance", "finance-approvers"], "licenses": ["Microsoft 365 E3", "Power BI Pro"], "hardware": "Lenovo ThinkPad X1 Carbon"},
+    "Field Technician": {"groups": ["field-ops"], "licenses": ["Microsoft 365 F3", "FieldCare Mobile"], "hardware": "Panasonic Toughbook 40"},
+    "Senior Engineer": {"groups": ["engineering"], "licenses": ["Microsoft 365 E3", "AutoCAD"], "hardware": "MacBook Pro 14"},
+    "Customer Service Representative": {"groups": ["customer-service"], "licenses": ["Microsoft 365 E3", "Salesforce Service Cloud"], "hardware": "Dell Latitude 7450"},
+    "Billing Specialist": {"groups": ["billing"], "licenses": ["Microsoft 365 E3"], "hardware": "Dell Latitude 7450"}
+  }
+}

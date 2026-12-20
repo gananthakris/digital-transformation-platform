@@ -1,0 +1,28 @@
+{
+  "employees": [
+    {"id": "E1042", "name": "Priya Shah", "email": "priya.shah@kestrelridge.example", "title": "Control Room Operator", "department": "Grid Operations", "manager": "tom.alvarez@kestrelridge.example", "location": "Cedar Falls Control Center", "status": "pre-hire", "start_date": "2027-01-04"},
+    {"id": "E1043", "name": "Marcus Lee", "email": "marcus.lee@kestrelridge.example", "title": "Financial Analyst", "department": "Finance", "manager": "helen.wu@kestrelridge.example", "location": "Denver HQ", "status": "pre-hire", "start_date": "2027-01-11"},
+    {"id": "E1044", "name": "Jordan Brooks", "email": "jordan.brooks@kestrelridge.example", "title": "Field Technician", "department": "Field Operations", "manager": "luis.ortega@kestrelridge.example", "location": "Pueblo Service Yard", "status": "pre-hire", "start_date": "2027-01-04"},
+    {"id": "E0718", "name": "Dale Morrison", "email": "dale.morrison@kestrelridge.example", "title": "Senior Engineer", "department": "Engineering", "manager": "nina.patel@kestrelridge.example", "location": "Denver HQ", "status": "active", "start_date": "2016-03-14", "end_date": "2026-12-31"},
+    {"id": "E0905", "name": "Aisha Karim", "email": "aisha.karim@kestrelridge.example", "title": "Customer Service Representative", "department": "Customer Service", "manager": "greg.hall@kestrelridge.example", "location": "Denver HQ", "status": "active", "start_date": "2021-07-06"},
+    {"id": "E0612", "name": "Owen Fischer", "email": "owen.fischer@kestrelridge.example", "title": "Billing Specialist", "department": "Billing", "manager": "greg.hall@kestrelridge.example", "location": "Denver HQ", "status": "active", "start_date": "2019-02-11"},
+    {"id": "E0331", "name": "Tom Alvarez", "email": "tom.alvarez@kestrelridge.example", "title": "Control Room Operator", "department": "Grid Operations", "manager": "nina.patel@kestrelridge.example", "location": "Cedar Falls Control Center", "status": "active", "start_date": "2012-09-04"}
+  ],
+  "events": [
+    {"id": "HR-2201", "kind": "onboarding", "employee_id": "E1042", "effective_date": "2027-01-04", "details": {}},
+    {"id": "HR-2202", "kind": "onboarding", "employee_id": "E1043", "effective_date": "2027-01-11", "details": {}},
+    {"id": "HR-2203", "kind": "onboarding", "employee_id": "E1044", "effective_date": "2027-01-04", "details": {}},
+    {"id": "HR-2204", "kind": "offboarding", "employee_id": "E0718", "effective_date": "2026-12-31", "details": {"reason": "Resignation"}},
+    {"id": "HR-2205", "kind": "transfer", "employee_id": "E0905", "effective_date": "2027-01-04", "details": {"new_title": "Billing Specialist", "new_department": "Billing"}}
+  ],
+  "accounts": [
+    {"email": "dale.morrison@kestrelridge.example", "employee_id": "E0718", "name": "Dale Morrison", "department": "Engineering", "groups": ["all-staff", "engineering", "scada-operators"], "licenses": ["Microsoft 365 E3", "AutoCAD"]},
+    {"email": "aisha.karim@kestrelridge.example", "employee_id": "E0905", "name": "Aisha Karim", "department": "Customer Service", "groups": ["all-staff", "customer-service"], "licenses": ["Microsoft 365 E3", "Salesforce Service Cloud"]},
+    {"email": "owen.fischer@kestrelridge.example", "employee_id": "E0612", "name": "Owen Fischer", "department": "Billing", "groups": ["all-staff", "billing"], "licenses": ["Microsoft 365 E3"]},
+    {"email": "tom.alvarez@kestrelridge.example", "employee_id": "E0331", "name": "Tom Alvarez", "department": "Grid Operations", "groups": ["all-staff", "grid-ops", "scada-operators"], "licenses": ["Microsoft 365 E3", "PI Vision"]}
+  ],
+  "assets": [
+    {"id": "KR-LT-3381", "employee_id": "E0718", "model": "MacBook Pro 14", "status": "assigned"},
+    {"id": "KR-LT-2207", "employee_id": "E0905", "model": "Dell Latitude 7450", "status": "assigned"}
+  ]
+}
