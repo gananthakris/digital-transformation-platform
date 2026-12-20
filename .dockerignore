@@ -1,0 +1,8 @@
+.venv
+.git
+**/__pycache__
+.pytest_cache
+data
+frontend/node_modules
+src/opsflow/web
+docs/media

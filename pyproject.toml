@@ -1,0 +1,34 @@
+[project]
+name = "opsflow"
+version = "0.1.0"
+description = "LangGraph workflows over MCP tools with approval gates, an audit log in PostgreSQL and resumable runs"
+readme = "README.md"
+authors = [
+    { name = "Gokulkrishna A" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.23.0",
+    "fastapi>=0.168.3",
+    "jsonschema>=4.26.0",
+    "langgraph>=1.3.5",
+    "langgraph-checkpoint-postgres>=3.3.0",
+    "langgraph-checkpoint-sqlite>=3.2.0",
+    "mcp>=2.4.0",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[project.scripts]
+opsflow = "opsflow.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.27,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
