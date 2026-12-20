@@ -27,5 +27,6 @@
 | A new group | Add it to `groups` with a sensitivity of low, high or critical. Unknown groups are blocked. |
 
 ## Render
-The blueprint creates the web service and a PostgreSQL database. Render's free database
-expires after 30 days; move to a paid plan for anything longer-lived.
+The blueprint creates a demo web service on SQLite, which resets to the demo data when the
+instance restarts. For production, create a Render PostgreSQL database and set `DATABASE_URL`
+to its connection string; runs then survive restarts and redeploys.

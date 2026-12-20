@@ -1,20 +1,13 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
+# Demo setup: SQLite on the instance's disk, reset with the demo data on each restart.
+# For production, add a PostgreSQL database and set DATABASE_URL (see docs/runbook.md).
 services:
   - type: web
-    name: kestrel-opsflow
+    name: opsflow
     runtime: docker
     plan: free
     healthCheckPath: /healthz
     autoDeploy: true
     envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: kestrel-opsflow-db
-          property: connectionString
       - key: ANTHROPIC_API_KEY
         sync: false   # leave blank to plan from the access catalog only
-databases:
-  - name: kestrel-opsflow-db
-    plan: free
-    databaseName: opsflow
-    user: opsflow
