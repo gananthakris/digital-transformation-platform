@@ -37,11 +37,11 @@ def main() -> None:
 
         as_("riley")
         page.goto(BASE)
-        page.wait_for_selector("text=From the HR system")
+        page.wait_for_selector("text=Request access")
         page.screenshot(path=OUT / "inbox.png")
 
         # New hire: critical group needs Security
-        page.get_by_role("button", name="Start").first.click()
+        page.get_by_role("button", name="Start run").first.click()
         page.wait_for_selector("text=Approval needed")
         run_url = page.url
         as_("ash")
@@ -73,7 +73,7 @@ def main() -> None:
         page.wait_for_selector("text=Add to billing-refunds")
         page.screenshot(path=OUT / "approvals.png")
         page.goto(f"{BASE}/audit")
-        page.wait_for_selector("text=Chain intact")
+        page.wait_for_selector("text=none altered")
         page.screenshot(path=OUT / "audit.png")
         page.goto(f"{BASE}/systems")
         page.wait_for_selector("text=Directory accounts")

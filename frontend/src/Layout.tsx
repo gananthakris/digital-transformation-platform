@@ -23,7 +23,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen">
       <header className="bg-ink text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-3 px-5 py-3 sm:gap-x-8">
           <div className="flex items-center gap-2.5">
             <img src="/favicon.svg" alt="" className="h-8 w-8" />
             <div className="leading-tight">
@@ -31,22 +31,22 @@ export default function Layout() {
               <div className="text-xs text-slate-400">Kestrel Ridge Energy IT</div>
             </div>
           </div>
-          <nav className="flex flex-wrap gap-1">
+          <nav className="order-last -mx-1.5 flex w-full overflow-x-auto sm:order-none sm:mx-0 sm:w-auto sm:gap-1">
             {nav.map((n) => (
               <NavLink
                 key={n.to}
                 to={n.to}
                 end={n.to === '/'}
-                className={({ isActive }) => `rounded-lg px-3 py-1.5 text-sm font-medium ${isActive ? 'bg-white/15 text-white' : 'text-slate-300 hover:bg-white/10'}`}
+                className={({ isActive }) => `whitespace-nowrap rounded-lg px-1.5 py-1.5 text-sm font-medium sm:px-3 ${isActive ? 'bg-white/15 text-white' : 'text-slate-300 hover:bg-white/10'}`}
               >
                 {n.label}
-                {!!n.count && <span className="ml-1.5 rounded-full bg-amber-500 px-1.5 text-xs font-semibold text-slate-900">{n.count}</span>}
+                {!!n.count && <span className="ml-1 rounded-full bg-amber-500 px-1.5 text-xs font-semibold text-slate-900">{n.count}</span>}
               </NavLink>
             ))}
           </nav>
           <label className="ml-auto flex items-center gap-2 text-sm text-slate-300">
-            Acting as
-            <select value={me?.id ?? ''} onChange={(e) => setPersona(e.target.value)} className="rounded-lg border border-slate-600 bg-slate-800 px-2 py-1.5 text-sm text-white">
+            <span className="max-sm:sr-only">Acting as</span>
+            <select value={me?.id ?? ''} onChange={(e) => setPersona(e.target.value)} className="max-w-36 rounded-lg border border-slate-600 sm:max-w-none bg-slate-800 px-2 py-1.5 text-sm text-white">
               {config?.personas.map((p) => (
                 <option key={p.id} value={p.id}>{p.name}, {p.title}</option>
               ))}
@@ -54,13 +54,12 @@ export default function Layout() {
           </label>
         </div>
         {config && (
-          <div className="bg-amber-500 px-5 py-1.5 text-center text-xs text-slate-900">
-            Demo with a fictional company and simulated HR, directory and service desk systems.{' '}
-            {config.ai_enabled ? `Free-text requests are planned by Claude (${config.model}).` : 'AI planning is off here: plans come from the access catalog.'}
+          <div className="border-b border-amber-200 bg-amber-50 px-5 py-1.5 text-center text-xs text-amber-900">
+            Demo with fictional data and simulated systems.{!config.ai_enabled && ' AI is off.'}
           </div>
         )}
       </header>
-      <main className="mx-auto max-w-6xl px-5 py-8">
+      <main className="mx-auto max-w-6xl px-5 py-6 sm:py-8">
         <Outlet />
       </main>
     </div>

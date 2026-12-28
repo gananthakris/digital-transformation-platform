@@ -1,37 +1,30 @@
 import { useEffect, useState } from 'react'
 import { api, type AuditEvent } from '../api'
 import { useSession } from '../session'
+import { ErrorNote, PageHeader, RowsSkeleton } from '../ui'
 import { AuditRow } from './Run'
 
 export default function Audit() {
   const { version } = useSession()
-  const [events, setEvents] = useState<AuditEvent[]>([])
+  const [events, setEvents] = useState<AuditEvent[] | null>(null)
+  const [error, setError] = useState('')
   const [check, setCheck] = useState<{ intact: boolean; events: number; broken_at: number | null } | null>(null)
   useEffect(() => {
-    api.audit().then(setEvents)
-    api.verify().then(setCheck)
+    api.audit().then(setEvents).catch((e) => setError(e.message))
+    api.verify().then(setCheck).catch(() => {})
   }, [version])
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Audit log</h1>
-          <p className="mt-1 max-w-2xl text-slate-600">
-            Every decision and every system call, append-only. Each entry stores the hash of the one before it, so changing or deleting any entry breaks the chain.
-          </p>
+    <>
+      <PageHeader title="Audit log" subtitle={!check ? 'Checking for changes...' : check.intact ? `${check.events} entries, none altered or deleted` : undefined} />
+      {check && !check.intact && <div className="mb-4"><ErrorNote message={`Entry ${check.broken_at} was altered or deleted.`} /></div>}
+      {error ? <ErrorNote message={error} /> : !events ? <RowsSkeleton rows={12} /> : (
+        <div className="card overflow-hidden">
+          <table className="w-full table-fixed md:table-auto">
+            <thead className="border-b border-slate-200 bg-slate-50"><tr><th className="th w-28 md:w-auto">When</th><th className="th">Action</th><th className="th hidden md:table-cell">By</th><th className="th hidden lg:table-cell">Hash</th></tr></thead>
+            <tbody className="divide-y divide-slate-100">{events.map((e) => <AuditRow key={e.id} e={e} showRun />)}</tbody>
+          </table>
         </div>
-        {check && (
-          <div className={`rounded-lg px-4 py-2 text-sm font-medium ${check.intact ? 'bg-emerald-100 text-emerald-900' : 'bg-red-100 text-red-900'}`}>
-            {check.intact ? `Chain intact across ${check.events} entries` : `Chain broken at entry ${check.broken_at}`}
-          </div>
-        )}
-      </div>
-      <div className="card overflow-x-auto">
-        <table className="w-full">
-          <thead className="border-b border-slate-200 bg-slate-50"><tr><th className="th">Time</th><th className="th">Who</th><th className="th">What</th><th className="th">Hash</th></tr></thead>
-          <tbody className="divide-y divide-slate-100">{events.map((e) => <AuditRow key={e.id} e={e} showRun />)}</tbody>
-        </table>
-      </div>
-    </div>
+      )}
+    </>
   )
 }

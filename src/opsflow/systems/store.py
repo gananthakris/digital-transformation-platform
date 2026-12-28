@@ -88,7 +88,8 @@ def require_up(system: str) -> None:
     with connect() as c:
         row = c.execute("SELECT down FROM outages WHERE system = ?", (system,)).fetchone()
     if row and row["down"]:
-        raise ToolError(f"{system} is unavailable (HTTP 503 from the vendor API). Try again later.")
+        name = {"hris": "HR system", "directory": "Directory", "itsm": "Service desk"}.get(system, system)
+        raise ToolError(f"{name} is unavailable (HTTP 503 from the vendor API). Try again later.")
 
 
 def set_outage(system: str, down: bool) -> None:
